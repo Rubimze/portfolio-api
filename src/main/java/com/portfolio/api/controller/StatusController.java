@@ -1,4 +1,4 @@
-package com.portfolio.api.controller; // Garanta que este é o pacote correto do seu projeto
+package com.portfolio.api.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

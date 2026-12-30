@@ -1,12 +1,17 @@
-# Estagio de Build (Compila o codigo com Maven)
-FROM maven:3.9.6-eclipse-temurin-21 AS build
+# Estágio de build: compila e roda os testes
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
-COPY . .
-RUN mvn clean package -DskipTests
+# As dependências ficam em cache enquanto o pom.xml não mudar
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B clean package
 
-# Estagio de Execucao (Roda o JAR no servidor)
-FROM eclipse-temurin:21-jdk-jammy
+# Estágio de execução: só o JRE, com usuário sem privilégios
+FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
+RUN useradd --system --no-create-home app
 COPY --from=build /app/target/*.jar app.jar
+USER app
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
