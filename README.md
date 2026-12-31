@@ -2,6 +2,7 @@
 
 <div align="center">
 
+[![CI](https://img.shields.io/github/actions/workflow/status/Rubimze/portfolio-api/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Rubimze/portfolio-api/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot 4.1](https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
@@ -21,7 +22,7 @@
 - **Framework:** Spring Boot 4.1 (Web MVC, Mail e Bean Validation)
 - **Testes:** JUnit 5, Mockito e MockMvc
 - **E-mail:** Brevo, via SMTP
-- **Infraestrutura:** Docker e Render
+- **Infraestrutura:** Docker, GitHub Actions e Render
 
 ---
 
@@ -133,7 +134,7 @@ As opcionais têm valor padrão em [`application.properties`](src/main/resources
 sh mvnw test
 ```
 
-Os testes cobrem a validação, os limites, o CORS, a montagem do e-mail e as falhas de SMTP. Nenhum e-mail real é enviado.
+Os testes cobrem a validação, os limites, o CORS, a montagem do e-mail e as falhas de SMTP. Nenhum e-mail real é enviado. O [GitHub Actions](.github/workflows/ci.yml) roda os mesmos testes a cada push na `main` e em cada pull request.
 
 ---
 
